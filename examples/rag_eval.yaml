@@ -1,0 +1,41 @@
+name: "RAG Evaluation"
+description: "Evaluate Retrieval-Augmented Generation capabilities"
+
+type: "freeform"
+dataset:
+  name: "rag_dataset"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  system_message: "You are a helpful assistant that answers questions based on the provided context. Use only the information given in the context to answer. If the context doesn't contain enough information, say so."
+  require_context: true
+  instructions: "Answer the following question using only the provided context. Be precise and cite relevant parts of the context in your answer."
+
+scoring:
+  method: "exact"
+  threshold: 0.8
+  case_sensitive: false
+  strip_whitespace: true
+  ignore_punctuation: true
+
+models:
+  - name: "gpt-4o"
+    provider: "openai"
+    model_id: "gpt-4o"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "claude-3-haiku"
+    provider: "anthropic"
+    model_id: "claude-3-haiku-20240307"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "mistral-7b"
+    provider: "local"
+    model_id: "mistral:7b"
+    max_tokens: 1024
+    temperature: 0.0
+    api_config:
+      command: "ollama"

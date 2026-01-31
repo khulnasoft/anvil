@@ -1,0 +1,27 @@
+name: "Logical Reasoning (Mock)"
+description: "Evaluate complex logical deduction and reasoning (Mock)"
+
+type: "freeform"
+dataset:
+  name: "logical_reasoning"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  require_reasoning: true
+  instructions: "Think step-by-step and provide a logical deduction for the following problem. Explicitly state your final conclusion."
+
+scoring:
+  method: "llm_judge"
+  judge_model: 
+    name: "mock-judge"
+    provider: "mock"
+    model_id: "mock"
+  threshold: 0.8
+
+models:
+  - name: "mock-model"
+    provider: "mock"
+    model_id: "mock"
+    max_tokens: 2048
+    temperature: 0.0

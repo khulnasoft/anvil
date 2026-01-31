@@ -1,0 +1,49 @@
+name: "Code Generation Evaluation"
+description: "Evaluate code generation and problem-solving capabilities"
+
+type: "code"
+dataset:
+  name: "coding_dataset"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  language: "python"
+  require_tests: true
+  max_lines: 50
+  allow_imports: true
+  instructions: "Write Python code to solve the given problem. Include unit tests to verify your solution. Use clear variable names and add comments where necessary."
+
+scoring:
+  method: "heuristics"
+  threshold: 0.6
+  params:
+    keywords: ["def", "class", "import", "return", "assert", "test"]
+    weights:
+      "def": 0.2
+      "class": 0.1
+      "import": 0.1
+      "return": 0.2
+      "assert": 0.2
+      "test": 0.2
+
+models:
+  - name: "gpt-4o"
+    provider: "openai"
+    model_id: "gpt-4o"
+    max_tokens: 2048
+    temperature: 0.0
+
+  - name: "claude-3-opus"
+    provider: "anthropic"
+    model_id: "claude-3-opus-20240229"
+    max_tokens: 2048
+    temperature: 0.0
+
+  - name: "codellama-34b"
+    provider: "local"
+    model_id: "codellama:34b"
+    max_tokens: 2048
+    temperature: 0.0
+    api_config:
+      command: "ollama"

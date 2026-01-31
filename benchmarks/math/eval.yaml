@@ -1,0 +1,40 @@
+name: "Mathematical Reasoning"
+description: "Evaluate mathematical problem-solving and reasoning capabilities"
+
+type: "multiple_choice"
+dataset:
+  name: "math_problems"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  options: ["A", "B", "C", "D"]
+  require_reasoning: true
+  case_sensitive: false
+  instructions: "Solve the following math problem. Show your step-by-step reasoning and then select the correct answer from the given options."
+
+scoring:
+  method: "exact"
+  threshold: 1.0
+  case_sensitive: false
+
+models:
+  - name: "gpt-4o"
+    provider: "openai"
+    model_id: "gpt-4o"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "claude-3-sonnet"
+    provider: "anthropic"
+    model_id: "claude-3-sonnet-20240229"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "llama3-8b"
+    provider: "local"
+    model_id: "llama3:8b"
+    max_tokens: 1024
+    temperature: 0.0
+    api_config:
+      command: "ollama"

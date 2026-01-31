@@ -1,0 +1,40 @@
+name: "Reasoning Evaluation"
+description: "Evaluate reasoning capabilities across different models"
+
+type: "freeform"
+dataset:
+  name: "reasoning_dataset"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  system_message: "You are a helpful assistant that provides detailed reasoning for your answers. Think step by step and explain your thought process clearly."
+  require_context: false
+  instructions: "Answer the following question with detailed reasoning. Break down your thinking process step by step."
+
+scoring:
+  method: "llm_judge"
+  judge_model: "gpt-4"
+  threshold: 0.7
+  judge_prompt: "Evaluate the following reasoning response. Consider: 1) Logical consistency, 2) Completeness of reasoning, 3) Accuracy of conclusions, 4) Clarity of explanation. Provide a score from 0.0 to 1.0."
+
+models:
+  - name: "gpt-4o"
+    provider: "openai"
+    model_id: "gpt-4o"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "claude-3-sonnet"
+    provider: "anthropic"
+    model_id: "claude-3-sonnet-20240229"
+    max_tokens: 1024
+    temperature: 0.0
+
+  - name: "llama3-70b"
+    provider: "local"
+    model_id: "llama3:70b"
+    max_tokens: 1024
+    temperature: 0.0
+    api_config:
+      command: "ollama"

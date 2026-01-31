@@ -1,0 +1,27 @@
+name: "Python Coding Challenges"
+description: "Evaluate Python programming and algorithm implementation"
+
+type: "code"
+dataset:
+  name: "python_coding"
+  file: "dataset.jsonl"
+  format: "jsonl"
+
+config:
+  language: "python"
+  require_tests: true
+  max_lines: 50
+  instructions: "Write a clean, efficient Python implementation for the following problem. Include test cases in your response."
+
+scoring:
+  method: "heuristics"
+  algorithm: "keyword"
+  threshold: 0.7
+  keywords: ["def", "return", "class"]
+
+models:
+  - name: "gpt-4o"
+    provider: "openai"
+    model_id: "gpt-4o"
+    max_tokens: 2048
+    temperature: 0.0
